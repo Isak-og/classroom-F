@@ -13,9 +13,8 @@ import { useNotificationProvider } from "./components/refine-ui/notification/use
 import { ThemeProvider } from "./components/refine-ui/theme/theme-provider";
 import { dataProvider } from "./providers/data";
 import Dashboard from "./pages/Dashboard";
-import { subjects } from "./pages/subjects"
-import Subjectslist from "./pages/subjects/list";
-import SubjectCreate from "./pages/subjects/Create";
+import SubjectsList from "./pages/Subjects/list";
+import SubjectCreate from "./pages/Subjects/Create";
 import { BookOpen, Home } from "lucide-react";
 import { Layout } from "./components/refine-ui/layout/layout";
 function App() {
@@ -40,10 +39,10 @@ function App() {
                   meta: {label:'Home', icon:<Home />}
                 },
                 {
-                  name: subjects,
-                  list: '/subjects',
-                  create: '/subjects/create',
-                  meta: {label:'Subjects', icon:<BookOpen />}
+                  name: 'Subjects',
+                  list: '/Subjects',
+                  create: '/Subjects/create',
+                  meta: { label:'Subjects', icon:<BookOpen />}
                 }
               ]}
             >
@@ -54,8 +53,8 @@ function App() {
                   </Layout>
                 }>
                   <Route path="/" element={<Dashboard />} />
-                    <Route path="subjects">
-                      <Route index element={<Subjectslist />} />
+                    <Route path="Subjects">
+                      <Route index element={<SubjectsList />} />
                       <Route path="create" element={<SubjectCreate />} />
                     </Route>
                 </Route>
